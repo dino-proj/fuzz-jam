@@ -1,0 +1,58 @@
+*{box-sizing:border-box}
+:root{--ink:#29231f;--paper:#fff9e9;color:var(--ink);font:16px "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+body{margin:0;background:radial-gradient(ellipse at 50% 43%,#fffdf6,transparent 72%),var(--paper);min-height:100svh}
+button{border:none;background:none;font:inherit;color:inherit;cursor:pointer;display:grid;place-items:center;padding:0;touch-action:manipulation;transition:transform .16s}
+button:hover{transform:translateY(-3px)}
+button:active{transform:translateY(2px)}
+button:focus-visible{outline:3px solid #1668ba;outline-offset:4px}
+button:disabled{opacity:.35;cursor:default}
+header,.logo,.deck,.song,.transport,.tempo{display:flex;align-items:center}
+header{padding:0 4vw;height:clamp(74px,11svh,120px);gap:14px}
+.logo{margin-right:auto;font:bold 25px "Arial Rounded MT Bold",system-ui;letter-spacing:-1px;gap:9px;-webkit-text-stroke:1px;transform:rotate(-3deg)}
+.logo svg{width:43px}
+header button,#close{width:43px;height:43px;border:2px solid;border-radius:50%;font:bold 24px Arial}
+.icon{width:23px;height:23px;stroke:currentColor;stroke-width:2.3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+main{width:min(94%,1320px);margin:auto;display:flex;align-items:center;justify-content:space-evenly;flex-direction:column;min-height:clamp(590px,85svh,1020px);gap:26px;padding-bottom:3vh}
+.intro{text-align:center}
+h1{margin:0 auto;width:min(52vw,62vh,590px)}
+h1 svg{display:block;overflow:visible}
+#letters{filter:drop-shadow(2px 6px 0 #ffcc48)}
+p{margin:10px 0 0;line-height:1.7;color:#68594d;font-weight:600}
+#hint{letter-spacing:1.5px}
+#band{display:flex;width:100%;justify-content:center;align-items:end}
+.member{width:20%;grid-template-columns:100%;position:relative;border-radius:40%;gap:16px}
+.member canvas{width:112%;margin:0 -6%;transform-origin:50% 93%;transition:filter .3s,opacity .3s;pointer-events:none}
+.member[aria-pressed=false] canvas{filter:grayscale(.85);opacity:.55}
+.member:before{content:"";position:absolute;bottom:47px;width:82%;height:7%;background:radial-gradient(ellipse,#79400b40,transparent 70%);filter:blur(3px);transform:scaleX(var(--shadow,1));opacity:var(--shadow,1)}
+.label{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:750}
+kbd{font:bold 15px/28px Arial;border:2px solid var(--ink);box-shadow:0 2px var(--ink);border-radius:8px;width:32px;background:var(--color)}
+[aria-pressed=false] kbd{background:#eee7d9}
+.deck{border:2.5px solid;border-radius:60px;box-shadow:0 5px var(--ink);background:#fffef8;width:min(790px,90%);padding:13px 32px;justify-content:space-between}
+.song,.tempo{flex:1;gap:14px}
+.disc{width:46px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff 5%,#ff7555 6% 29%,transparent 30%),conic-gradient(#201e1b,#64605c 12%,#201e1b 23% 50%,#64605c 62%,#201e1b 73%);box-shadow:inset 0 0 0 2px var(--ink);animation:spin 3s linear infinite paused}
+.playing .disc{animation-play-state:running}
+.transport{gap:14px}
+.transport button{width:42px;height:42px}
+#prev svg{transform:rotate(180deg)}
+#play{width:64px;height:64px;background:#ffce39;border:2.5px solid;border-radius:50%;box-shadow:0 3px}
+#play svg{width:29px;height:29px}
+.tempo{justify-content:end;font:bold 18px Arial;font-variant-numeric:tabular-nums}
+.tempo button{width:34px;height:34px;border-radius:50%;background:#f4eddd;font-size:22px}
+.tempo b{min-width:74px;text-align:center}
+small{font-size:12px}
+dialog{width:min(390px,90%);border:3px solid;border-radius:26px;padding:28px;background:var(--paper);color:inherit;box-shadow:0 6px}
+dialog::backdrop{background:#28170766}
+h2{margin:0 0 18px}
+#close{float:right;width:34px;height:34px}
+@keyframes spin{to{transform:rotate(1turn)}}
+@media(max-width:760px){
+  header{height:70px;gap:10px}.logo{font-size:20px}.logo svg{width:35px}header button{width:37px;height:37px}
+  main{min-height:calc(100svh - 70px);gap:14px}
+  h1{width:min(81vw,370px)}#hint{font-size:14px;margin-top:4px}
+  #band{flex-wrap:wrap;max-width:510px;row-gap:5px}.member{width:33%;gap:4px}.member:before{bottom:24px}
+  .label{font-size:14px;gap:6px}kbd{font-size:12px;line-height:20px;width:24px;border-radius:6px}
+  .deck{width:min(96%,450px);flex-wrap:wrap;border-radius:32px;padding:12px 18px;row-gap:8px}
+  .transport{order:-1;width:100%;justify-content:center;gap:28px}#play{width:52px;height:52px}
+  .song,.tempo{gap:6px;font-size:14px}.tempo b{min-width:57px}small{font-size:10px}.disc{width:29px}
+}
+@media(prefers-reduced-motion:reduce){.disc{animation:none}button{transition:none}button:hover,button:active{transform:none}}
